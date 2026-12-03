@@ -77,6 +77,10 @@ def main() -> int:
     if written != text:
         print("read-back mismatch: entry.txt does not match the entry", file=sys.stderr)
         return 1
+    # Validate the on-disk content against the gate as well.
+    if not (1 <= len(written) <= MAX_CHARS) or not written.strip():
+        print("read-back gate check failed", file=sys.stderr)
+        return 1
     return 0
 
 
