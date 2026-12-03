@@ -70,6 +70,13 @@ def main() -> int:
     _remove_file(target)
     with open(target, "w", encoding="utf-8", newline="") as f:
         f.write(text)
+    # Read the file back and verify byte-for-byte: a truncated or partially
+    # flushed write must fail loudly, never ship silently.
+    with open(target, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != text:
+        print("read-back mismatch: entry.txt does not match the entry", file=sys.stderr)
+        return 1
     return 0
 
 
